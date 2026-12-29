@@ -1,6 +1,6 @@
 # Technology context
 
-- **Language & JDK:** Java 27 (`<release>27</release>`). `.sdkmanrc` pins `27-local`, symlinked to `27.0.1.1+4-tem` under `~/.sdkman/candidates/java/` to avoid duplicate installs.
+- **Language & JDK:** Java 27 (`<release>27</release>`). `.sdkmanrc` selects `27-local`; the repository README documents how to register or reuse a local JDK.
 - **Build & Versioning:** Maven Wrapper (`./mvnw`, Maven 3.10.x line) with lockstep `${revision}` versioning via `.mvn/maven.config` and `flatten-maven-plugin`.
 - **Reactor & BOM:** Root reactor `pom.xml` with decoupled `bom/pom.xml` (no `<parent>` inheritance); planned modules under `shared/` and `starters/<feature>/`.
 - **Compiler:** `maven-compiler-plugin` pinned to `3.16.0` in `<pluginManagement>` with `<release>27</release>` (avoids Maven 3.10.x warnings on `4.0.0-beta-*` metadata).
