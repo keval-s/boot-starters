@@ -22,3 +22,36 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Maven build output & flattened POMs
+target/
+**/target/
+.flattened-pom.xml
+**/.flattened-pom.xml
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar.sha256
+
+# Local Maven / build caches & logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE & editor metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.project
+.classpath
+.factorypath
+.settings/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
+*~
