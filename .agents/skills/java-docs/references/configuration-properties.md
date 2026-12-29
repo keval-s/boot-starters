@@ -18,16 +18,20 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /// Configuration properties for the `<feature>` starter, bound under `feature`.
 ///
-/// @param enabled whether auto-configuration is active (defaults to `true`)
+/// @param enabled whether the feature is enabled (defaults to `true`)
 /// @param timeout client request timeout; must be positive when set (defaults to `PT5S`)
 @ConfigurationProperties("feature")
 public record FeatureProperties(
-    boolean enabled,
+    Boolean enabled,
     Duration timeout
 ) {
+    /// @throws IllegalArgumentException if the timeout is zero or negative
     public FeatureProperties {
-        enabled = true;
+        enabled = enabled == null ? true : enabled;
         timeout = timeout == null ? Duration.ofSeconds(5) : timeout;
+        if (timeout.isZero() || timeout.isNegative()) {
+            throw new IllegalArgumentException("timeout must be positive");
+        }
     }
 }
 ```
@@ -36,4 +40,4 @@ public record FeatureProperties(
 
 - Every documented `@param` or field matches the actual type and nullability/validation behavior.
 - No invented defaults or unverified environment-variable fallbacks.
-- Formatted with OpenJavaFormat via Spotless (`./mvnw -pl <module> spotless:check`).
+- Formatted with OpenJavaFormat and checked with `./mvnw verify`.

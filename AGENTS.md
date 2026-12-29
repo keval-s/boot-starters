@@ -22,7 +22,7 @@ Read `systemPatterns.md`, `techContext.md`, and `activeContext.md` before non-tr
 - `shared/` — Reusable, non-starter support modules shared across features.
 - `bom/` — Centralized dependency management and BOM modules.
 - Packages — Keep all public and internal packages under `io.github.kevals.<feature>.<area>` (avoid shared `io.github.kevals.autoconfigure` collisions across modules).
-- Vendored skills — Project skills live under `.github/skills/` (`java-docs`, `spring-boot-starter-testing`, `commit-message-storyteller`).
+- Vendored skills — Project skills live under `.agents/skills/` (`java-docs`, `spring-boot-starter-testing`, `commit-message-storyteller`).
 
 ## Maven and Build Baseline
 
@@ -66,4 +66,4 @@ Read `systemPatterns.md`, `techContext.md`, and `activeContext.md` before non-tr
 - Preserve documented Java/Spring Boot minimums and avoid breaking public APIs or binary compatibility within minor releases unless explicitly approved.
 - Follow Apache 2.0 obligations (keep license headers/notices intact where used); do not modify licenses or commit build output or IDE files.
 - Use Conventional Commits (`<type>(<scope>): <summary>`) with module scopes (`bom`, `shared`, `<feature>-starter`, `<feature>-autoconfigure`, `docs`, `ci`, `deps`, `repo`).
-- See `.github/skills/commit-message-storyteller/references/conventional-commits-guide.md` for split-commit rules and breaking-change examples.
+- See `.agents/skills/commit-message-storyteller/references/conventional-commits-guide.md` for split-commit rules and breaking-change examples.

@@ -25,7 +25,7 @@ description: Write and verify Javadoc comments on public Java APIs and Spring Bo
 
 ## Verify
 
-- Format and check with OpenJavaFormat via Spotless: `./mvnw -pl <module> spotless:apply` (when editing) and `./mvnw -pl <module> spotless:check`.
+- Format with OpenJavaFormat via `./mvnw -Pformat validate` when needed, then check formatting with `./mvnw verify`.
 - Run targeted Javadoc checks: `./mvnw -pl <module> javadoc:javadoc` (or `./mvnw -q javadoc:javadoc` across the reactor).
 - For single-file checks, run `javadoc -Xdoclint:all -d /tmp/javadoc-check <files>` and fix every warning or error introduced (missing `@param`, invalid HTML, unresolved `{@link}`, unknown tags).
 - Report the edited files, the commands run, and any unverified details left out.
