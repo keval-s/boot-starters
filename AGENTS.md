@@ -6,7 +6,14 @@ Open-source Spring Boot starters, auto-configurations, shared support code, and 
 
 ## Memory Bank (`memory-bank/`)
 
-Read `systemPatterns.md`, `techContext.md`, and `activeContext.md` before non-trivial edits; consult `projectbrief.md` and `productContext.md` for scope or API questions, and `tasks/` only when working an active task. Update affected files when scope, architecture, dependencies, or active work changes.
+Read `systemPatterns.md`, `techContext.md`, and `activeContext.md` before non-trivial edits; consult `projectbrief.md` and `productContext.md` for scope or API questions, and check `memory-bank/tasks/_index.md` before creating or modifying a starter. Update affected files in the same change set:
+
+- **Reactor, BOM, compiler, or JDK changes:** `techContext.md` and `activeContext.md`.
+- **Starter modules or `shared/` work:** create/update `tasks/TASKID-taskname.md` and `_index.md`, plus `activeContext.md` and `progress.md` (and `systemPatterns.md` if boundaries change).
+- **Verification gates or milestones:** `progress.md` and `activeContext.md`.
+- **Scope or API decisions:** `projectbrief.md` and `productContext.md`.
+
+Skip memory-bank edits only for isolated typos, comment tweaks, or formatting-only passes that do not change architecture, dependencies, or verification status.
 
 - `projectbrief.md` — Source of truth for scope, core goals, and requirements; shapes all other memory files.
 - `productContext.md` — Problem statement, rationale, developer experience (DX), and starter API/property ergonomics.
