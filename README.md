@@ -14,17 +14,25 @@ Requires Java 27 and Maven Wrapper (`./mvnw`). Versions are managed in lockstep 
 
 ### JDK 27 Setup (SDKMAN)
 
-The repository includes `.sdkmanrc` (`java=27-local`). If you already have `27.0.1.1+4-tem` installed via SDKMAN, link `27-local` to it instead of downloading a second copy:
+The repository includes `.sdkmanrc` (`java=27-local`). Activate it with:
 
 ```bash
-ln -s "${SDKMAN_CANDIDATES_DIR:-$HOME/.sdkman/candidates}/java/27.0.1.1+4-tem" \
-      "${SDKMAN_CANDIDATES_DIR:-$HOME/.sdkman/candidates}/java/27-local"
 sdk env
 ```
+
+If `27-local` is not registered yet, install a JDK 27 candidate via SDKMAN or register a verified local archive:
 
 ```bash
 # Verify the JDK 27 archive checksum from your vendor first, then register locally:
 sdk install java 27-local /path/to/verified/jdk-27
+sdk env
+```
+
+If you already have a JDK 27 build installed under SDKMAN and want to avoid a duplicate download, symlink it to `27-local`:
+
+```bash
+ln -s "${SDKMAN_CANDIDATES_DIR:-$HOME/.sdkman/candidates}/java/<installed-jdk-27>" \
+      "${SDKMAN_CANDIDATES_DIR:-$HOME/.sdkman/candidates}/java/27-local"
 sdk env
 ```
 
