@@ -66,4 +66,5 @@ Read `systemPatterns.md`, `techContext.md`, and `activeContext.md` before non-tr
 - Preserve documented Java/Spring Boot minimums and avoid breaking public APIs or binary compatibility within minor releases unless explicitly approved.
 - Follow Apache 2.0 obligations (keep license headers/notices intact where used); do not modify licenses or commit build output or IDE files.
 - Use Conventional Commits (`<type>(<scope>): <summary>`) with module scopes (`bom`, `shared`, `<feature>-starter`, `<feature>-autoconfigure`, `docs`, `ci`, `deps`, `repo`).
+- Do not add a `Co-authored-by: Copilot` trailer to commit messages.
 - See `.agents/skills/commit-message-storyteller/references/conventional-commits-guide.md` for split-commit rules and breaking-change examples.
